@@ -1,5 +1,3 @@
-html
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1405,4 +1403,100 @@ html
           <option>JEE Main & Advanced</option>
           <option>Foundation Medical (11th–12th)</option>
           <option>Foundation Engineering (11th–12th)</option>
-          <option>Scho
+          <option>School Tuition (Class 6–10)</option>
+          <option>Not sure — need counselling</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Any specific questions or requirements..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Submit Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text" style="color:white">
+          Bright Minds Academy
+          <span style="color:rgba(255,255,255,0.4)">Ludhiana, Punjab</span>
+        </div>
+      </div>
+      <p>Ludhiana's trusted coaching institute for NEET, JEE, and school tuition. Building futures one student at a time since 2009.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="#">NEET Preparation</a></li>
+        <li><a href="#">JEE Main & Advanced</a></li>
+        <li><a href="#">Foundation Medical</a></li>
+        <li><a href="#">Foundation Engineering</a></li>
+        <li><a href="#">School Tuition</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Results</a></li>
+        <li><a href="#">Faculty</a></li>
+        <li><a href="#">Fees & Admissions</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Model Town, Ludhiana</a></li>
+        <li><a href="#">+91 98765 43210</a></li>
+        <li><a href="#">info@brightmindsludhiana.com</a></li>
+        <li><a href="#">Mon–Sat: 8AM–7PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Bright Minds Academy, Ludhiana. All rights reserved.</p>
+    <p>Designed for educational excellence.</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Course filter
+  function filterCourses(category, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.course-card').forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Form submit
+  function handleSubmit() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Enquiry Submitted! We will call you shortly.';
+    btn.style.background = '#16a34a';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
